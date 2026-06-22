@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shiv Ashirbad's Team & Security</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #000000 0%, #001233 50%, #555555 100%);
+            color: #ffffff;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+        }
+        /* Glassmorphic Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 18, 51, 0.37);
+        }
+        /* Infinite moving text marquee */
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+            display: flex;
+        }
+        .marquee-text {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+        /* Responsive Glow Orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            z-index: 0;
+            mix-blend-mode: screen;
+            opacity: 0.4;
+            animation: float 8s ease-in-out infinite alternate;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px) scale(1); }
+            100% { transform: translateY(-20px) scale(1.05); }
+        }
+        
+        /* Dark Theme Inputs */
+        input[type="text"], input[type="email"], input[type="tel"] {
+            width: 100%;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            color: #fff;
+            box-sizing: border-box;
+            outline: none;
+            font-size: 16px; 
+            transition: border-color 0.3s;
+        }
+        input:focus {
+            border-color: #3b82f6;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen flex flex-col justify-between">
+
+    <div class="orb bg-blue-600 w-64 h-64 md:w-96 md:h-96 top-10 left-5"></div>
+    <div class="orb bg-zinc-600 w-72 h-72 md:w-[500px] md:h-[500px] bottom-10 right-5" style="animation-delay: -4s;"></div>
+
+    <header class="relative z-30 w-full px-6 py-5 max-w-7xl mx-auto flex justify-between items-center">
+        <div class="text-xl md:text-2xl font-black tracking-widest bg-gradient-to-r from-blue-400 to-zinc-400 bg-clip-text text-transparent">
+            SHIV ASHIRBAD
+        </div>
+        
+        <nav class="hidden md:flex space-x-8 items-center text-sm font-medium tracking-wide text-zinc-300">
+            <a href="#about" class="hover:text-blue-400 transition">Team</a>
+            <a href="#security" class="hover:text-blue-400 transition">Security Protocol</a>
+            <button onclick="triggerPopup()" class="px-5 py-2.5 rounded-full bg-blue-600 text-white hover:bg-blue-500 transition shadow-lg shadow-blue-600/20">
+                💼 Employee Portal
+            </button>
+        </nav>
+
+        <button id="menuBtn" class="block md:hidden text-white focus:outline-none z-40">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+    </header>
+
+    <div id="mobileMenu" class="fixed inset-0 bg-black/95 z-20 flex flex-col items-center justify-center space-y-8 text-xl font-bold tracking-wide transform translate-x-full transition-transform duration-300 pointer-events-none">
+        <a href="#about" onclick="toggleMobileMenu()" class="text-zinc-300 hover:text-blue-400">Team</a>
+        <a href="#security" onclick="toggleMobileMenu()" class="text-zinc-300 hover:text-blue-400">Security Protocol</a>
+        <button onclick="toggleMobileMenu(); triggerPopup();" class="px-6 py-3 rounded-full bg-blue-600 text-white text-base font-semibold shadow-lg">
+            💼 Employee Portal
+        </button>
+    </div>
+
+    <main class="relative z-10 max-w-7xl mx-auto px-6 pt-8 pb-16 md:py-20 grid grid-cols-1 md:grid-cols-2 gap-12 items-center flex-grow">
+        <div class="hero-text-block space-y-5 text-center md:text-left order-2 md:order-1">
+            <span class="inline-block px-3 py-1 text-[10px] md:text-xs font-semibold tracking-widest text-blue-400 uppercase bg-blue-950/50 border border-blue-800 rounded-full">
+                Next-Gen Protection
+            </span>
+            <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight leading-none text-white">
+                Shiv Ashirbad's <br class="hidden md:block">
+                <span class="bg-gradient-to-r from-blue-500 via-zinc-300 to-blue-400 bg-clip-text text-transparent">Elite Team</span>
+            </h1>
+            <p class="text-zinc-400 text-sm md:text-lg max-w-md mx-auto md:mx-0">
+                Deploying cutting-edge digital frameworks and advanced algorithmic security matrices to shield your ultimate assets.
+            </p>
+            <div class="pt-2 flex flex-col sm:flex-row justify-center md:justify-start gap-4">
+                <button onclick="triggerPopup()" class="w-full sm:w-auto px-8 py-4 bg-blue-600 hover:bg-blue-500 font-bold rounded-xl transition shadow-lg shadow-blue-600/30 text-center">
+                    Check In Now
+                </button>
+            </div>
+        </div>
+
+        <div class="perspective-1000 hidden sm:block order-1 md:order-2">
+            <div class="glass-card p-6 md:p-8 rounded-2xl w-full h-72 md:h-96 flex flex-col justify-between transform transition-transform duration-500 hover:rotate-y-12 border-l-blue-500 border-l-4 relative overflow-hidden group">
+                <div class="absolute inset-0 bg-gradient-to-br from-blue-600/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <div class="flex justify-between items-start">
+                    <div class="p-2.5 bg-blue-500/10 rounded-xl text-blue-400 text-sm md:text-xl font-mono">⚡ SYS.ACTIVE</div>
+                    <div class="text-zinc-500 text-xs font-mono">NODE // 2026_SA</div>
+                </div>
+                <div>
+                    <h3 class="text-xl md:text-2xl font-bold mb-1 md:mb-2">Security Architecture</h3>
+                    <p class="text-zinc-400 text-xs md:text-sm">Real-time threat neutralizers powered exclusively by Shiv Ashirbad's structural core team engineering.</p>
+                </div>
+                <div class="w-full bg-zinc-800 h-[2px] relative overflow-hidden">
+                    <div class="bg-blue-500 h-full w-1/3 absolute top-0 left-0 animate-pulse"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section class="relative z-10 w-full bg-black/60 border-y border-zinc-800/80 py-4 my-6">
+        <div class="marquee-container text-2xl md:text-5xl font-black tracking-tighter uppercase text-zinc-500/30">
+            <div class="marquee-text flex gap-8 md:gap-12">
+                <span>• SHIV ASHIRBAD TEAM</span>
+                <span class="text-blue-500/50">• MAXIMUM SECURITY ACTIVATED</span>
+                <span>• INTEGRITY & PROTECTION</span>
+                <span class="text-zinc-300/40">• ENCRYPTED NETWORK</span>
+                <span>• SHIV ASHIRBAD TEAM</span>
+                <span class="text-blue-500/50">• MAXIMUM SECURITY ACTIVATED</span>
+                <span>• INTEGRITY & PROTECTION</span>
+                <span class="text-zinc-300/40">• ENCRYPTED NETWORK</span>
+            </div>
+        </div>
+    </section>
+
+    <div id="securityPopup" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 p-4">
+        <div class="glass-card p-6 md:p-8 rounded-2xl max-w-md w-full relative border border-blue-500/30 shadow-2xl transform scale-75 transition-transform duration-300 max-h-[90vh] overflow-y-auto">
+            
+            <button onclick="closePopup()" class="absolute top-4 right-4 text-zinc-400 hover:text-white text-2xl font-semibold">&times;</button>
+            
+            <div class="w-12 h-12 bg-blue-500/10 text-blue-400 rounded-full flex items-center justify-center mx-auto text-xl mb-3 border border-blue-500/20">
+                🛡️
+            </div>
+            <h3 class="text-xl md:text-2xl font-bold text-center text-white mb-1">Employee Portal</h3>
+            <p class="text-zinc-400 text-center mb-5 text-xs">Secure identity check-in and automated attendance routing matrix.</p>
+            
+            <form id="employeeForm" class="text-left">
+                <label class="block text-[11px] font-semibold uppercase text-zinc-400 mb-1 tracking-wider">Full Name</label>
+                <input type="text" id="name" required placeholder="e.g. John Doe">
+
+                <label class="block text-[11px] font-semibold uppercase text-zinc-400 mb-1 tracking-wider">Email Address</label>
+                <input type="email" id="email" required placeholder="name@domain.com">
+
+                <label class="block text-[11px] font-semibold uppercase text-zinc-400 mb-1 tracking-wider">Mobile Number</label>
+                <input type="tel" id="mobile" required placeholder="1234567890">
+
+                <div class="flex items-center gap-3 mt-1 mb-5 bg-white/5 p-3 rounded-lg border border-white/10">
+                    <input type="checkbox" id="attendance" class="w-4 h-4 accent-blue-500 cursor-pointer">
+                    <label for="attendance" class="text-xs md:text-sm font-medium text-zinc-300 cursor-pointer select-none">Mark as Present</label>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl shadow-lg shadow-blue-600/30 transition text-sm tracking-wide">
+                    Submit Credentials
+                </button>
+            </form>
+            
+            <div id="statusMessage" class="mt-4 text-center text-xs md:text-sm font-semibold hidden"></div>
+        </div>
+    </div>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        window.addEventListener('DOMContentLoaded', () => {
+            gsap.from(".hero-text-block > *", { duration: 0.8, y: 30, opacity: 0, stagger: 0.15, ease: "power3.out" });
+            gsap.from(".perspective-1000", { duration: 1, x: 50, opacity: 0, scale: 0.95, ease: "power3.out", delay: 0.3 });
+        });
+
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        let menuOpen = false;
+
+        menuBtn.addEventListener('click', toggleMobileMenu);
+
+        function toggleMobileMenu() {
+            menuOpen = !menuOpen;
+            if(menuOpen) {
+                mobileMenu.classList.remove('translate-x-full', 'pointer-events-none');
+                menuBtn.innerHTML = `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>`;
+            } else {
+                mobileMenu.classList.add('translate-x-full', 'pointer-events-none');
+                menuBtn.innerHTML = `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>`;
+            }
+        }
+
+        const popup = document.getElementById('securityPopup');
+        const innerBox = popup.querySelector('.glass-card');
+        const statusMessage = document.getElementById('statusMessage');
+
+        function triggerPopup() {
+            popup.classList.remove('opacity-0', 'pointer-events-none');
+            innerBox.classList.remove('scale-75');
+            innerBox.classList.add('scale-100');
+        }
+
+        function closePopup() {
+            popup.classList.add('opacity-0', 'pointer-events-none');
+            innerBox.classList.remove('scale-100');
+            innerBox.classList.add('scale-75');
+            statusMessage.classList.add('hidden');
+        }
+
+        document.getElementById('employeeForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            statusMessage.classList.remove('hidden');
+            statusMessage.innerText = "Processing security handshake...";
+            statusMessage.style.color = "#3b82f6";
+
+            const data = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                mobile: document.getElementById('mobile').value,
+                markedAttendance: document.getElementById('attendance').checked
+            };
+
+            try {
+                const response = await fetch('http://localhost:3000/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    statusMessage.innerText = "✓ Transmission Successful. Verified!";
+                    statusMessage.style.color = "#10b981";
+                    document.getElementById('employeeForm').reset();
+                    setTimeout(closePopup, 2000);
+                } else {
+                    statusMessage.innerText = "✗ Security Error: Server rejected packet.";
+                    statusMessage.style.color = "#ef4444";
+                }
+            } catch (err) {
+                statusMessage.innerText = "✗ Pipeline Link Down. (Is node server active?)";
+                statusMessage.style.color = "#ef4444";
+                console.error(err);
+            }
+        });
+    </script>
+</body>
+</html>
