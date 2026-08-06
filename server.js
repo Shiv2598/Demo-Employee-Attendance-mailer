@@ -11,8 +11,8 @@ app.use(cors());
 // CONFIGURATION AREA: REPLACE THE TEXT INSIDE THE QUOTES WITH YOUR DETAILS
 // =========================================================================
 const MY_GMAIL = 'shivashirbadparida@gmail.com';       // <-- Put your real Gmail here
-const MY_APP_PASSWORD = 'uule pcyh mgej cdxu';          // <-- Put your 16-character App Password here
-const TARGET_RECIPIENT = 'shivashirbad2806@gmail.com';     // <-- Put the REAL email address where you want to receive the alerts
+const MY_APP_PASSWORD = '';          // <-- Put your 16-character App Password here
+const TARGET_RECIPIENT = '';     // <-- Put the REAL email address where you want to receive the alerts
 
 // Setup the authenticated connection to Gmail
 const transporter = nodemailer.createTransport({
